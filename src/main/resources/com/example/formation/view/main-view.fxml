@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.shape.Line?>
+
+<BorderPane
+        xmlns="http://javafx.com/javafx"
+        xmlns:fx="http://javafx.com/fxml"
+        fx:controller="com.example.formation.controller.MainController">
+
+    <!-- SIDEBAR MODERNE -->
+    <left>
+        <VBox spacing="15" alignment="TOP_CENTER" prefWidth="260"
+              style="-fx-background-color: linear-gradient(to bottom, #1e3c72, #2a5298);
+                     -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 15, 0, 5, 0);">
+
+            <padding><Insets top="30" left="25" right="25" bottom="30"/></padding>
+
+            <!-- LOGO AVEC FOND -->
+            <VBox alignment="CENTER" spacing="10"
+                  style="-fx-background-color: rgba(255, 255, 255, 0.1);
+                         -fx-background-radius: 15;
+                         -fx-padding: 20;">
+                <ImageView fitWidth="100" preserveRatio="true">
+                    <image>
+                        <Image url="@../assets/logoo.png"/>
+                    </image>
+                </ImageView>
+
+                <!-- TITRE DE L'APPLICATION -->
+                <Label text="Formation Manager"
+                       style="-fx-text-fill: white;
+                              -fx-font-size: 18px;
+                              -fx-font-weight: bold;
+                              -fx-letter-spacing: 0.5;"/>
+            </VBox>
+
+            <!-- SÉPARATEUR -->
+            <Line startX="0" endX="180"
+                  stroke="rgba(255, 255, 255, 0.2)"
+                  strokeWidth="1">
+                <VBox.margin>
+                    <Insets top="15" bottom="15"/>
+                </VBox.margin>
+            </Line>
+
+            <!-- SECTION NAVIGATION -->
+            <Label text="NAVIGATION"
+                   style="-fx-text-fill: rgba(255, 255, 255, 0.6);
+                          -fx-font-size: 12px;
+                          -fx-font-weight: 600;
+                          -fx-padding: 0 0 10 10;"/>
+
+            <!-- BOUTONS DE NAVIGATION MODERNES -->
+            <Button fx:id="btnDashboard" text="📊  Dashboard"
+                    onAction="#openDashboard"
+                    maxWidth="Infinity"
+                    style="-fx-background-color: transparent;
+               -fx-text-fill: rgba(255, 255, 255, 0.9);
+               -fx-font-size: 15px;
+               -fx-font-weight: 500;
+               -fx-alignment: CENTER_LEFT;
+               -fx-padding: 15 20;
+               -fx-background-radius: 12;
+               -fx-cursor: hand;
+               -fx-border-color: transparent;
+               -fx-border-width: 1;
+               -fx-border-radius: 12;">
+            </Button>
+
+
+
+            <Button fx:id="btnFormations" text="📚  Formations"
+                    onAction="#openFormations"
+                    maxWidth="Infinity"
+                    styleClass="nav-button"
+                    style="-fx-background-color: transparent;
+                           -fx-text-fill: rgba(255, 255, 255, 0.9);
+                           -fx-font-size: 15px;
+                           -fx-font-weight: 500;
+                           -fx-alignment: CENTER_LEFT;
+                           -fx-padding: 15 20;
+                           -fx-background-radius: 12;
+                           -fx-cursor: hand;
+                           -fx-border-color: transparent;
+                           -fx-border-width: 1;
+                           -fx-border-radius: 12;">
+                <VBox.margin>
+                    <Insets top="5"/>
+                </VBox.margin>
+            </Button>
+
+            <Button fx:id="btnStudents" text="👥  Étudiants"
+                    onAction="#openStudents"
+                    maxWidth="Infinity"
+                    styleClass="nav-button"
+                    style="-fx-background-color: transparent;
+                           -fx-text-fill: rgba(255, 255, 255, 0.9);
+                           -fx-font-size: 15px;
+                           -fx-font-weight: 500;
+                           -fx-alignment: CENTER_LEFT;
+                           -fx-padding: 15 20;
+                           -fx-background-radius: 12;
+                           -fx-cursor: hand;
+                           -fx-border-color: transparent;
+                           -fx-border-width: 1;
+                           -fx-border-radius: 12;">
+                <VBox.margin>
+                    <Insets top="5"/>
+                </VBox.margin>
+            </Button>
+
+            <!-- SPACER POUR POUSSER LE FOOTER EN BAS -->
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <!-- FOOTER INFO -->
+            <VBox spacing="8" alignment="CENTER"
+                  style="-fx-background-color: rgba(0, 0, 0, 0.2);
+                         -fx-background-radius: 12;
+                         -fx-padding: 15;">
+                <Label text="Version 1.0"
+                       style="-fx-text-fill: rgba(255, 255, 255, 0.6);
+                              -fx-font-size: 11px;"/>
+                <Label text="© 2024 Formation Manager"
+                       style="-fx-text-fill: rgba(255, 255, 255, 0.5);
+                              -fx-font-size: 10px;"/>
+            </VBox>
+
+        </VBox>
+    </left>
+
+    <!-- ZONE DE CONTENU AVEC STYLE -->
+    <center>
+        <AnchorPane fx:id="contentArea"
+                    style="-fx-background-color: #F8F9FA;">
+        </AnchorPane>
+    </center>
+
+</BorderPane>

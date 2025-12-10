@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.shape.Line?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.formation.controller.StudentController"
+            style="-fx-background-color: #F8F9FA;">
+
+    <VBox spacing="25" AnchorPane.topAnchor="30" AnchorPane.leftAnchor="30"
+          AnchorPane.rightAnchor="30" AnchorPane.bottomAnchor="30">
+
+        <!-- EN-TÊTE MODERNE -->
+        <VBox spacing="8">
+            <Label text="Gestion des Étudiants"
+                   style="-fx-font-size: 32px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #34A853;" />
+
+            <Label text="Ajoutez, modifiez et gérez les étudiants et leurs formations"
+                   style="-fx-font-size: 14px;
+                          -fx-text-fill: #5F6368;
+                          -fx-font-weight: 500;"/>
+
+            <!-- LIGNE DÉCORATIVE -->
+            <Line startX="0" endX="150"
+                  stroke="#34A853"
+                  strokeWidth="3">
+                <VBox.margin>
+                    <Insets top="5"/>
+                </VBox.margin>
+            </Line>
+        </VBox>
+
+        <HBox spacing="30" HBox.hgrow="ALWAYS">
+
+            <!-- PANNEAU GAUCHE: FORMULAIRE -->
+            <VBox spacing="20" prefWidth="380" maxWidth="380"
+                  style="-fx-background-color: white;
+                         -fx-padding: 30;
+                         -fx-background-radius: 15;
+                         -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 15, 0, 0, 5);">
+
+                <!-- TITRE SECTION -->
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label text="👤" style="-fx-font-size: 24px;"/>
+                    <Label text="Informations de l'étudiant"
+                           style="-fx-font-size: 18px;
+                                  -fx-font-weight: bold;
+                                  -fx-text-fill: #202124;"/>
+                </HBox>
+
+                <Line startX="0" endX="320"
+                      stroke="#E0E0E0"
+                      strokeWidth="1"/>
+
+                <!-- CHAMP ID -->
+                <VBox spacing="8">
+                    <Label text="ID Étudiant"
+                           style="-fx-font-size: 13px;
+                                  -fx-font-weight: 600;
+                                  -fx-text-fill: #5F6368;"/>
+                    <TextField fx:id="txtId"
+                               promptText="Ex: ETU001"
+                               style="-fx-background-color: #F8F9FA;
+                                      -fx-background-radius: 8;
+                                      -fx-border-color: #E0E0E0;
+                                      -fx-border-radius: 8;
+                                      -fx-border-width: 1;
+                                      -fx-padding: 12;
+                                      -fx-font-size: 14px;
+                                      -fx-prompt-text-fill: #9E9E9E;"/>
+                </VBox>
+
+                <!-- CHAMP NOM -->
+                <VBox spacing="8">
+                    <Label text="Nom complet"
+                           style="-fx-font-size: 13px;
+                                  -fx-font-weight: 600;
+                                  -fx-text-fill: #5F6368;"/>
+                    <TextField fx:id="txtName"
+                               promptText="Ex: Jean Dupont"
+                               style="-fx-background-color: #F8F9FA;
+                                      -fx-background-radius: 8;
+                                      -fx-border-color: #E0E0E0;
+                                      -fx-border-radius: 8;
+                                      -fx-border-width: 1;
+                                      -fx-padding: 12;
+                                      -fx-font-size: 14px;
+                                      -fx-prompt-text-fill: #9E9E9E;"/>
+                </VBox>
+
+                <!-- CHAMP MOYENNE -->
+                <VBox spacing="8">
+                    <Label text="Moyenne générale"
+                           style="-fx-font-size: 13px;
+                                  -fx-font-weight: 600;
+                                  -fx-text-fill: #5F6368;"/>
+                    <TextField fx:id="txtMoyenne"
+                               promptText="Note entre 0 et 20"
+                               style="-fx-background-color: #F8F9FA;
+                                      -fx-background-radius: 8;
+                                      -fx-border-color: #E0E0E0;
+                                      -fx-border-radius: 8;
+                                      -fx-border-width: 1;
+                                      -fx-padding: 12;
+                                      -fx-font-size: 14px;
+                                      -fx-prompt-text-fill: #9E9E9E;"/>
+                </VBox>
+
+                <!-- CHAMP FORMATION ID -->
+                <VBox spacing="8">
+                    <Label text="ID Formation"
+                           style="-fx-font-size: 13px;
+                                  -fx-font-weight: 600;
+                                  -fx-text-fill: #5F6368;"/>
+                    <TextField fx:id="txtFormationId"
+                               promptText="Ex: FORM001"
+                               style="-fx-background-color: #F8F9FA;
+                                      -fx-background-radius: 8;
+                                      -fx-border-color: #E0E0E0;
+                                      -fx-border-radius: 8;
+                                      -fx-border-width: 1;
+                                      -fx-padding: 12;
+                                      -fx-font-size: 14px;
+                                      -fx-prompt-text-fill: #9E9E9E;"/>
+                </VBox>
+
+                <!-- SPACER -->
+                <Region VBox.vgrow="SOMETIMES" minHeight="10"/>
+
+                <!-- BOUTONS D'ACTION -->
+                <VBox spacing="12">
+                    <Label text="ACTIONS"
+                           style="-fx-font-size: 11px;
+                                  -fx-font-weight: 600;
+                                  -fx-text-fill: #9E9E9E;"/>
+
+                    <Button text="➕  Ajouter l'étudiant"
+                            onAction="#addStudent"
+                            maxWidth="Infinity"
+                            style="-fx-background-color: #34A853;
+                                   -fx-text-fill: white;
+                                   -fx-font-size: 14px;
+                                   -fx-font-weight: 600;
+                                   -fx-padding: 14;
+                                   -fx-background-radius: 10;
+                                   -fx-cursor: hand;"/>
+
+                    <HBox spacing="12">
+                        <Button text="✏️  Modifier"
+                                onAction="#editStudent"
+                                HBox.hgrow="ALWAYS"
+                                maxWidth="Infinity"
+                                style="-fx-background-color: #1A73E8;
+                                       -fx-text-fill: white;
+                                       -fx-font-size: 13px;
+                                       -fx-font-weight: 600;
+                                       -fx-padding: 12;
+                                       -fx-background-radius: 10;
+                                       -fx-cursor: hand;"/>
+
+                        <Button text="🗑️  Supprimer"
+                                onAction="#deleteStudent"
+                                HBox.hgrow="ALWAYS"
+                                maxWidth="Infinity"
+                                style="-fx-background-color: #EA4335;
+                                       -fx-text-fill: white;
+                                       -fx-font-size: 13px;
+                                       -fx-font-weight: 600;
+                                       -fx-padding: 12;
+                                       -fx-background-radius: 10;
+                                       -fx-cursor: hand;"/>
+                    </HBox>
+                </VBox>
+            </VBox>
+
+            <!-- PANNEAU DROIT: LISTE DES ÉTUDIANTS -->
+            <VBox spacing="20" HBox.hgrow="ALWAYS"
+                  style="-fx-background-color: white;
+                         -fx-padding: 30;
+                         -fx-background-radius: 15;
+                         -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 15, 0, 0, 5);">
+
+                <!-- TITRE SECTION -->
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label text="📋" style="-fx-font-size: 24px;"/>
+                    <Label text="Liste des étudiants"
+                           style="-fx-font-size: 18px;
+                                  -fx-font-weight: bold;
+                                  -fx-text-fill: #202124;"/>
+                </HBox>
+
+                <Line startX="0" endX="500"
+                      stroke="#E0E0E0"
+                      strokeWidth="1"/>
+
+                <!-- INFO BOX -->
+                <HBox spacing="10" alignment="CENTER_LEFT"
+                      style="-fx-background-color: #E8F5E9;
+                             -fx-padding: 12 15;
+                             -fx-background-radius: 8;
+                             -fx-border-color: #A5D6A7;
+                             -fx-border-width: 1;
+                             -fx-border-radius: 8;">
+                    <Label text="💡" style="-fx-font-size: 16px;"/>
+                    <Label text="Cliquez sur une ligne pour modifier l'étudiant"
+                           style="-fx-font-size: 13px;
+                                  -fx-text-fill: #2E7D32;
+                                  -fx-font-weight: 500;"/>
+                </HBox>
+
+                <!-- TABLEAU DES ÉTUDIANTS -->
+                <TableView fx:id="tableStudents"
+                           onMouseClicked="#fillForm"
+                           VBox.vgrow="ALWAYS"
+                           style="-fx-background-color: white;
+                  -fx-border-color: #E0E0E0;
+                  -fx-border-radius: 10;
+                  -fx-border-width: 1;">
+                    <columns>
+                        <TableColumn fx:id="colId"
+                                     text="ID Étudiant"
+                                     prefWidth="130"
+                                     style="-fx-alignment: CENTER;"/>
+
+                        <TableColumn fx:id="colName"
+                                     text="Nom complet"
+                                     prefWidth="220"
+                                     style="-fx-alignment: CENTER_LEFT;"/>
+
+                        <!-- ⭐ NOUVELLE COLONNE MOYENNE -->
+                        <TableColumn fx:id="colMoyenne"
+                                     text="Moyenne"
+                                     prefWidth="120"
+                                     style="-fx-alignment: CENTER;"/>
+
+                        <TableColumn fx:id="colFormation"
+                                     text="Formation"
+                                     prefWidth="150"
+                                     style="-fx-alignment: CENTER;"/>
+                    </columns>
+                </TableView>
+
+
+
+
+
+
+            </VBox>
+
+        </HBox>
+    </VBox>
+
+</AnchorPane>
